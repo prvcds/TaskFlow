@@ -1,0 +1,30 @@
+# TaskFlow - Apache Configuration (Root)
+# This file routes requests to the public/ directory
+# For production, configure your DocumentRoot to point to public/
+
+# Enable Rewrite Engine
+RewriteEngine On
+
+# If the file or directory exists, serve it directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route API requests to public/api/index.php
+RewriteRule ^api/?(.*)$ public/api/index.php [L,QSA]
+
+# Route all other requests to public/index.php
+RewriteRule ^(.*)$ public/index.php [L,QSA]
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Set default charset
+AddDefaultCharset UTF-8
+
