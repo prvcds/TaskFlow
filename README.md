@@ -2,21 +2,6 @@
 
 A clean, production-ready task management application built with the LAMP stack (Linux, Apache, MySQL, PHP). TaskFlow provides a simple yet powerful interface for managing your daily tasks with a RESTful API backend.
 
-## 📋 Table of Contents
-
-- [Overview](#overview)
-- [Tech Stack](#tech-stack)
-- [Features](#features)
-- [Project Structure](#project-structure)
-- [Installation](#installation)
-- [Database Setup](#database-setup)
-- [Configuration](#configuration)
-- [API Documentation](#api-documentation)
-- [Usage](#usage)
-- [Screenshots](#screenshots)
-- [Security Features](#security-features)
-- [Troubleshooting](#troubleshooting)
-
 ## 🎯 Overview
 
 TaskFlow is a lightweight task management system that allows users to:
@@ -104,11 +89,10 @@ TaskFlow/
 ### Step 1: Clone or Download
 
 ```bash
-# If using git
-git clone <repository-url> TaskFlow
+
+git clone https://github.com/prvcds/TaskFlow.git
 cd TaskFlow
 
-# Or download and extract the project files
 ```
 
 ### Step 2: Set Up Web Server
@@ -429,26 +413,6 @@ The API can be consumed by any HTTP client, including:
 - Mobile applications
 - Other web services
 
-## 📸 Screenshots
-
-### Main Dashboard
-![Main Dashboard](screenshots/dashboard.png)
-*Clean interface showing all tasks with filtering options*
-
-### Create Task Form
-![Create Task](screenshots/create-task.png)
-*Form for creating new tasks with all fields*
-
-### Task Cards
-![Task Cards](screenshots/task-cards.png)
-*Individual task cards with status badges and action buttons*
-
-### Mobile View
-![Mobile View](screenshots/mobile.png)
-*Responsive design optimized for mobile devices*
-
-> **Note:** Screenshots are placeholders. Replace with actual screenshots after deployment.
-
 ## 🔒 Security Features
 
 - ✅ **PDO Prepared Statements**: All database queries use prepared statements to prevent SQL injection
@@ -459,68 +423,4 @@ The API can be consumed by any HTTP client, including:
 - ✅ **Directory Listing Disabled**: Prevents directory browsing
 - ✅ **Environment Variables**: Database credentials stored in `.env` file (not in version control)
 
-## 🐛 Troubleshooting
-
-### Database Connection Errors
-
-**Error:** "Database connection failed"
-
-**Solutions:**
-1. Verify MySQL service is running:
-   ```bash
-   sudo systemctl status mysql
-   ```
-
-2. Check database credentials in `config/.env`
-
-3. Ensure database exists:
-   ```sql
-   SHOW DATABASES;
-   ```
-
-4. Check user permissions:
-   ```sql
-   GRANT ALL PRIVILEGES ON taskflow.* TO 'your_user'@'localhost';
-   FLUSH PRIVILEGES;
-   ```
-
-### 404 Errors on API Routes
-
-**Error:** API endpoints return 404
-
-**Solutions:**
-1. Ensure `.htaccess` is in the correct location
-2. Enable Apache mod_rewrite:
-   ```bash
-   sudo a2enmod rewrite
-   sudo systemctl restart apache2
-   ```
-3. Check Apache `AllowOverride` is set to `All` in your virtual host
-
-### PHP Errors Not Displaying
-
-**Solution:** Enable debug mode in `config/.env`:
-```env
-APP_DEBUG=true
-```
-
-### CORS Issues
-
-If accessing the API from a different domain, update CORS headers in `src/controllers/ApiController.php`.
-
-## 📝 License
-
-This project is open source and available for educational and commercial use.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📧 Support
-
-For issues and questions, please open an issue on the repository or contact the development team.
-
----
-
-**Built with ❤️ using the LAMP Stack**
 
